@@ -228,9 +228,13 @@
     for (let i = 0; i < shown.length; i++) {
       const ch = shown[i], w = cw(ch);
       const sx = x + (w - ctx.measureText(ch).width) / 2;
-      let a = 1, dx = 0;
+      let a = 1, dx = 0, dy = 0;
       if (changed[i]) {
-        if (e >= DRAIN_MS && e < DRAIN_MS + FADE_MS) a = 1 - ease((e - DRAIN_MS) / FADE_MS);
+        if (e >= DRAIN_MS && e < DRAIN_MS + FADE_MS) {
+          // старая цифра гаснет, уходя вверх на высоту цифры
+          const k = ease((e - DRAIN_MS) / FADE_MS);
+          a = 1 - k; dy = -capH * k;
+        }
         else if (e >= DRAIN_MS + FADE_MS && e < TRANS_MS) {
           const k = ease((e - DRAIN_MS - FADE_MS) / SLIDE_MS);
           a = k; dx = digitW * 1.0 * (1 - k);
@@ -238,7 +242,7 @@
       }
       ctx.globalAlpha = a * master;
       ctx.fillStyle = '#fff';
-      ctx.fillText(ch, sx + dx, baseY);
+      ctx.fillText(ch, sx + dx, baseY + dy);
       if (i === shown.length - 1) lastX = x;
       x += w;
     }

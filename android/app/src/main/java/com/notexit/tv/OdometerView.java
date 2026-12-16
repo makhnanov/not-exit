@@ -236,10 +236,13 @@ public class OdometerView extends View {
             float w = charWidth(c, digitW);
             String s = String.valueOf(c);
             float sx = x + (w - paint.measureText(s)) / 2f;
-            float alpha = 1f, dx = 0;
+            float alpha = 1f, dx = 0, dy = 0;
             if (changed[i]) {
                 if (e >= DRAIN_MS && e < DRAIN_MS + FADE_MS) {
-                    alpha = 1f - ease((e - DRAIN_MS) / (float) FADE_MS);
+                    // старая цифра гаснет, уходя вверх на высоту цифры
+                    float k = ease((e - DRAIN_MS) / (float) FADE_MS);
+                    alpha = 1f - k;
+                    dy = -capH * k;
                 } else if (e >= DRAIN_MS + FADE_MS && e < TRANS_MS) {
                     float k = ease((e - DRAIN_MS - FADE_MS) / (float) SLIDE_MS);
                     alpha = k;
@@ -247,7 +250,7 @@ public class OdometerView extends View {
                 }
             }
             paint.setAlpha(Math.round(255 * alpha * master));
-            canvas.drawText(s, sx + dx, baseY, paint);
+            canvas.drawText(s, sx + dx, baseY + dy, paint);
             if (i == shown.length() - 1) lastX = x;
             x += w;
         }
