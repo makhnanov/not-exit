@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>727000</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; transition: filter .3s; }
+  body.help canvas, body.help .intro { filter: blur(18px); }
+  .intro {
+    position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: min(70vw, 1100px); text-align: center; color: #fff; opacity: 0; pointer-events: none;
+    font-family: -apple-system, "Helvetica Neue", Roboto, Arial, sans-serif; font-weight: 300;
+    font-size: clamp(22px, 3.4vw, 52px); line-height: 1.2;
+  }
+  #qr a { display: block; width: min(50vh, 70vw); margin: 0 auto; }
+  #qr svg { display: block; width: 100%; height: auto; }
+  #qr div { margin-top: 1em; font-size: clamp(12px, 1.6vw, 24px); }
+  #cap { width: 90vw; font-size: clamp(14px, 1.9vw, 30px); }
+  #help {
+    position: fixed; inset: 0; display: none; flex-direction: column;
+    background: rgba(0,0,0,.7); color: #fff;
+    font-family: -apple-system, "Helvetica Neue", Roboto, Arial, sans-serif;
+    padding: 28px 48px 16px; box-sizing: border-box;
+  }
+  body.help #help { display: flex; }
+  #help h1 { font-size: 28px; margin: 0; }
+  #help .sub { color: #b0b0b0; margin: 4px 0 16px; }
+  #list { flex: 1; overflow-y: auto; padding-bottom: 72px; }
+  #list .lab { color: #b0b0b0; font-size: 14px; margin: 0 0 6px 4px; }
+  #list .mine { display: grid; gap: 16px; margin-bottom: 16px; }
+  #list .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+  .cell { background: rgba(255,255,255,.1); border-radius: 10px; padding: 10px 14px 12px; }
+  .cell.big { background: rgba(255,255,255,.2); }
+  .cell .h { color: #ccc; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+  .cell .h .f { font-size: 22px; }
+  .cell .n { font-size: 20px; margin-top: 4px; white-space: pre-line; }
+  .cell .n b { font-weight: 700; }
+  .cell .n span { font-size: .6em; color: #ccc; }
+  .cell.big .h { font-size: 20px; } .cell.big .h .f { font-size: 30px; } .cell.big .n { font-size: 32px; }
+  .cell a { color: inherit; text-decoration: none; }
+  #help .foot { color: #909090; font-size: 14px; padding: 12px 140px 0 0; }
+  #ok {
+    position: absolute; right: 48px; bottom: 24px;
+    font: 700 22px inherit; font-family: inherit; color: #000; background: #fff;
+    border: 0; border-radius: 28px; padding: 12px 36px; cursor: pointer;
+  }
+  @media (max-width: 600px) {
+    #help { padding: 20px 16px 12px; }
+    #help h1 { font-size: 22px; }
+    #help .foot { padding-right: 0; padding-bottom: 64px; }
+    #ok { right: 16px; bottom: 16px; }
+  }
+</style>
+</head>
+<body class="help">
+<canvas id="c"></canvas>
+<div class="intro" id="t1"></div>
+<div class="intro" id="t2"></div>
+<div class="intro" id="cap"></div>
+<div class="intro" id="qr"><a target="_blank" rel="noopener"></a><div></div></div>
+<div id="help" role="dialog" aria-modal="true">
+  <h1 id="h-title"></h1>
+  <div class="sub" id="h-sub"></div>
+  <div id="list"></div>
+  <div class="foot" id="h-foot"></div>
+  <button id="ok">OK</button>
+</div>
+<script>
+  // Каждый следующий человек отсчитывается круговым прогресс-баром вокруг последней цифры
+  // (слева кольцо обрезано по левой границе цифры). Когда отсчёт закончен: хвост дуги
+  // скатывается вниз, изменившиеся цифры гаснут, новые выезжают справа из темноты,
+  // и только потом начинается новый прогресс-бар.
+  const TOTAL = 746000;   // оценка ВОЗ за 2023 год
+
+  // вступление перед первым показом цифр (мс от начала)
+  const T1_IN = 0, T1_HOLD = 3000, T2_IN = 6000, T2_HOLD = 3000, QR_IN = 12000, QR_HOLD = 5000;
+  const NUM_IN = 19500, NUM_FADE = 1500, CAP_IN = 21000, CAP_HOLD = 3000;
+  const INTRO_END = CAP_IN + 1000 + CAP_HOLD + 1000;
+  let introStart = -1, introDone = false;
+  const t1El = document.getElementById('t1'), t2El = document.getElementById('t2'), capEl = document.getElementById('cap');
+
+  function seg(t, start, hold) {   // появиться за 1 с, подержаться hold, исчезнуть за 1 с
+    if (t < start) return 0;
+    t -= start;
+    if (t < 1000) return ease(t / 1000);
+    t -= 1000;
+    if (t < hold) return 1;
+    return 1 - ease((t - hold) / 1000);
+  }
+
+  // QR-код ссылки на справку ВОЗ (qrencode -l M)
+  const QR_URL = 'https://www.who.int/news-room/fact-sheets/detail/suicide';
+  const QR = [
+    '111111101011001011100110001111111',
+    '100000101000100011111010001000001',
+    '101110101001000100001111001011101',
+    '101110100011000101011100001011101',
+    '101110101011011101110000001011101',
+    '100000100001011001001011001000001',
+    '111111101010101010101010101111111',
+    '000000000011110000011000000000000',
+    '100111111010101111000000010010111',
+    '100010010110001101010011000011110',
+    '101010111001101111100101111011111',
+    '010000001101001101011000010100111',
+    '010000101000011010001000101100011',
+    '011100001000000010100101000101100',
+    '001011111000110011011000101010100',
+    '000110001100011100000000010110101',
+    '010001110111110000001001111111000',
+    '010111010010110101010110111010101',
+    '001011101011001101011111001101101',
+    '111000010101101110110011011011101',
+    '100110101000010001011000100101010',
+    '110011010101001010110111010111000',
+    '101001101011011110100011011100111',
+    '100010011001000011010010011000100',
+    '110011100100101110110000111110010',
+    '000000001000100110100101100010110',
+    '111111101010000110010101101010100',
+    '100000101101011110010011100011100',
+    '101110101010010101110001111110011',
+    '101110101000101000111110010101111',
+    '101110100011010011010110100110011',
+    '100000100101111110000010011111111',
+    '111111101001100001000000101110000'
+  ];
+  const qrEl = document.getElementById('qr');
+  (() => {   // SVG из матрицы
+    const n = QR.length, q = 3;
+    let d = '';
+    QR.forEach((row, y) => { for (let x = 0; x < n; x++) if (row[x] === '1') d += `M${x + q} ${y + q}h1v1h-1z`; });
+    qrEl.querySelector('a').innerHTML =
+      `<svg viewBox="0 0 ${n + 2 * q} ${n + 2 * q}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+    qrEl.querySelector('a').href = QR_URL;
+    qrEl.querySelector('div').textContent = 'World Health Organization: ' + QR_URL.replace('https://www.', '');
+  })();
+
+  function startIntro() {
+    if (introStart >= 0 || introDone) return;
+    const [, len] = yearSpan();
+    const every = Math.round(len / 1000 / TOTAL);
+    const today = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+    t1El.textContent = 'According to the World Health Organization, 746,000 people took their own lives in 2023.';
+    t2El.textContent = `That is one person every ${every} seconds.`;
+    capEl.textContent = `This many people, from January 1 to ${today}, 2023, are no longer with us.`;
+    introStart = performance.now();
+  }
+  const DRAIN_MS = 700, FADE_MS = 600, SLIDE_MS = 800;
+  const TRANS_MS = DRAIN_MS + FADE_MS + SLIDE_MS;
+  const FONT = '-apple-system, "Helvetica Neue", Roboto, Arial, sans-serif';
+  const fmt = new Intl.NumberFormat('ru-RU');
+  const cv = document.getElementById('c');
+  const ctx = cv.getContext('2d');
+
+  let cur = '', prev = '', transStart = -1;
+
+  function yearSpan() {
+    const y = new Date().getFullYear();
+    const start = new Date(y, 0, 1).getTime();
+    return [start, new Date(y + 1, 0, 1).getTime() - start];
+  }
+
+  function ease(t) { t = Math.max(0, Math.min(1, t)); return 0.5 - 0.5 * Math.cos(Math.PI * t); }
+
+  function changedMask(a, b, active) {
+    const m = new Array(a.length).fill(false);
+    if (!active) return m;
+    for (let i = a.length - 1, j = b.length - 1; i >= 0; i--, j--) m[i] = a[i] !== (j >= 0 ? b[j] : ' ');
+    return m;
+  }
+
+  function frame(now) {
+    const dpr = window.devicePixelRatio || 1;
+    const W = innerWidth, H = innerHeight;
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) {
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    const [start, len] = yearSpan();
+    const v = TOTAL * (Date.now() - start) / len;
+    const period = len / TOTAL;
+    const target = fmt.format(Math.floor(v));
+
+    if (!cur) cur = target;
+    else if (transStart >= 0 && now - transStart >= TRANS_MS) transStart = -1;
+    if (transStart < 0 && target !== cur) { prev = cur; cur = target; transStart = now; }
+
+    const e = transStart >= 0 ? now - transStart : Infinity;
+
+    let master = 1, capA = 0;   // прозрачность цифр с кольцом и подписи
+    if (!introDone) {
+      if (introStart < 0) master = 0;
+      else {
+        const t = now - introStart;
+        if (t >= INTRO_END) introDone = true;
+        t1El.style.opacity = seg(t, T1_IN, T1_HOLD);
+        t2El.style.opacity = seg(t, T2_IN, T2_HOLD);
+        const qa = seg(t, QR_IN, QR_HOLD);
+        qrEl.style.opacity = qa;
+        qrEl.style.pointerEvents = qa > 0.5 ? 'auto' : 'none';
+        master = t < NUM_IN ? 0 : ease((t - NUM_IN) / NUM_FADE);
+        capA = seg(t, CAP_IN, CAP_HOLD);
+      }
+    }
+    const old = e < DRAIN_MS + FADE_MS;
+    const shown = old ? prev : cur;
+
+    const size = Math.max(48, Math.min(240, W * 0.16));
+    ctx.font = `300 ${size}px ${FONT}`;
+    ctx.textBaseline = 'alphabetic';
+    const m0 = ctx.measureText('0');
+    const capH = m0.actualBoundingBoxAscent + m0.actualBoundingBoxDescent;
+    const digitW = m0.width;
+    const cy = H / 2;
+    const baseY = cy + (m0.actualBoundingBoxAscent - m0.actualBoundingBoxDescent) / 2;
+    const cw = ch => /\d/.test(ch) ? digitW : ctx.measureText(ch).width;
+
+    let total = 0;
+    for (const ch of shown) total += cw(ch);
+    let x = (W - total) / 2, lastX = x;
+    const changed = changedMask(shown, old ? cur : prev, transStart >= 0);
+
+    for (let i = 0; i < shown.length; i++) {
+      const ch = shown[i], w = cw(ch);
+      const sx = x + (w - ctx.measureText(ch).width) / 2;
+      let a = 1, dx = 0;
+      if (changed[i]) {
+        if (e >= DRAIN_MS && e < DRAIN_MS + FADE_MS) a = 1 - ease((e - DRAIN_MS) / FADE_MS);
+        else if (e >= DRAIN_MS + FADE_MS && e < TRANS_MS) {
+          const k = ease((e - DRAIN_MS - FADE_MS) / SLIDE_MS);
+          a = k; dx = digitW * 0.7 * (1 - k);
+        }
+      }
+      ctx.globalAlpha = a * master;
+      ctx.fillStyle = '#fff';
+      ctx.fillText(ch, sx + dx, baseY);
+      if (i === shown.length - 1) lastX = x;
+      x += w;
+    }
+    ctx.globalAlpha = 1;
+
+    // кольцо вокруг последней цифры, обрезанное по её левой границе
+    const cx = lastX + digitW / 2;
+    const r = capH * 0.82;
+    const th0 = Math.acos(-(digitW / 2) / r);   // где окружность пересекает левую границу цифры
+    const a0 = -th0, span = 2 * th0;            // видимая часть: сверху-слева, через правый бок, вниз-влево
+    let from, to;
+    if (e < DRAIN_MS) { from = span * ease(e / DRAIN_MS); to = span; }
+    else if (e < TRANS_MS) { from = to = 0; }
+    else {
+      const elapsed = (v - Math.floor(v)) * period;
+      const p = Math.max(0, Math.min(1, (elapsed - TRANS_MS) / (period - TRANS_MS)));
+      from = 0; to = span * p;
+    }
+
+    ctx.save();
+    ctx.beginPath(); ctx.rect(lastX, 0, W - lastX, H); ctx.clip();
+    if (to > from) {
+      ctx.lineWidth = Math.max(2.25, capH * 0.0525);
+      ctx.lineCap = 'butt';
+      ctx.strokeStyle = `rgba(255,255,255,${master})`;
+      ctx.beginPath(); ctx.arc(cx, cy, r, a0 + from, a0 + to); ctx.stroke();
+    }
+    ctx.restore();
+
+    capEl.style.opacity = capA;
+    capEl.style.top = ((cy + capH / 2 + H) / 2) + 'px';   // посередине между цифрами и низом
+
+    requestAnimationFrame(frame);
+  }
+
+  requestAnimationFrame(frame);
+
+  // ---------------------------------------------------------------- телефоны доверия
+  const RU = (navigator.language || '').toLowerCase().startsWith('ru');
+  const T = RU ? {
+    title: 'Если сейчас тяжело — позвони. Тебя выслушают.',
+    sub: 'Телефоны доверия и линии помощи при суицидальных мыслях',
+    mine: 'Твоя страна',
+    foot: 'При непосредственной опасности звони в экстренные службы (112 / 911). Другие линии помощи: findahelpline.com',
+  } : {
+    title: 'If it\'s hard right now — call. Someone will listen.',
+    sub: 'Suicide prevention and crisis helplines',
+    mine: 'Your country',
+    foot: 'In immediate danger, call your local emergency number (112 / 911). More helplines: findahelpline.com',
+  };
+  document.documentElement.lang = RU ? 'ru' : 'en';
+  document.getElementById('h-title').textContent = T.title;
+  document.getElementById('h-sub').textContent = T.sub;
+  document.getElementById('h-foot').textContent = T.foot;
+
+  const list = document.getElementById('list');
+  const okBtn = document.getElementById('ok');
+
+  function showHelp() { document.body.classList.add('help'); list.scrollTop = 0; okBtn.focus(); }
+  function hideHelp() { document.body.classList.remove('help'); startIntro(); }
+  const helpShown = () => document.body.classList.contains('help');
+
+  okBtn.addEventListener('click', e => { e.stopPropagation(); hideHelp(); });
+  cv.addEventListener('click', showHelp);
+  addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); helpShown() ? hideHelp() : showHelp(); }
+    else if (e.key === 'Escape' && helpShown()) hideHelp();
+  });
+
+  function cell(l, big) {
+    const c = document.createElement('div');
+    c.className = 'cell' + (big ? ' big' : '');
+    const h = document.createElement('div'); h.className = 'h';
+    const f = document.createElement('span'); f.className = 'f'; f.textContent = l.flag;
+    const nm = document.createElement('span'); nm.textContent = l.name;
+    h.append(f, nm);
+    const n = document.createElement('div'); n.className = 'n';
+    const [first, ...rest] = l.contact.split('\n');
+    const b = document.createElement('b');
+    const digits = first.replace(/[^\d+*#]/g, '');
+    if (/^[+*]?\d{3,}#?$/.test(digits) && !/[a-z]{3,}/i.test(first.replace(/\(.*?\)/g, ''))) {
+      const a = document.createElement('a'); a.href = 'tel:' + encodeURIComponent(digits); a.textContent = first; b.append(a);
+    } else b.textContent = first;
+    n.append(b);
+    if (rest.length) { const s = document.createElement('span'); s.textContent = '\n' + rest.join('\n'); n.append(s); }
+    c.append(h, n);
+    return c;
+  }
+
+  async function country() {
+    try {
+      const r = await fetch('/cdn-cgi/trace');
+      const m = /^loc=([A-Z]{2})$/m.exec(await r.text());
+      if (m && m[1] !== 'XX') return m[1];
+    } catch (e) {}
+    const m = /-([A-Z]{2})\b/.exec(navigator.language || '');
+    return m ? m[1] : '';
+  }
+
+  (async () => {
+    const [data, iso] = await Promise.all([fetch('hotlines.json').then(r => r.json()), country()]);
+    let names = null;
+    try { names = new Intl.DisplayNames([RU ? 'ru' : 'en'], { type: 'region' }); } catch (e) {}
+    const lines = data.map(o => {
+      let name = o.name;
+      if (o.iso && names) { const loc = names.of(o.iso); if (loc && loc !== o.iso) name = loc; }
+      return { ...o, name };
+    });
+    const coll = new Intl.Collator(RU ? 'ru' : 'en');
+    lines.sort((a, b) => coll.compare(a.name, b.name));
+
+    const mine = lines.filter(l => l.iso && l.iso === iso);
+    if (mine.length) {
+      const lab = document.createElement('div'); lab.className = 'lab'; lab.textContent = T.mine;
+      const box = document.createElement('div'); box.className = 'mine';
+      mine.forEach(l => box.append(cell(l, true)));
+      list.append(lab, box);
+    }
+    const grid = document.createElement('div'); grid.className = 'grid';
+    lines.forEach(l => grid.append(cell(l, false)));
+    list.append(grid);
+  })();
+  okBtn.focus();
+</script>
+</body>
+</html>

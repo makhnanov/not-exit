@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Not Exit</string>
+    <string name="title">If it\'s hard right now — call. Someone will listen.</string>
+    <string name="subtitle">Suicide prevention and crisis helplines</string>
+    <string name="your_country">Your country</string>
+    <string name="footer">In immediate danger, call your local emergency number (112 / 911). More helplines: findahelpline.com</string>
+    <string name="ok">OK</string>
+</resources>

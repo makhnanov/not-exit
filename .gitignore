@@ -1,0 +1,8 @@
+# сборки и кэши
+build/
+.gradle/
+*.apk
+# локальные пути к SDK
+local.properties
+.idea/
+*.iml

@@ -1,0 +1,1244 @@
+[
+ {
+  "flag": "🇩🇿",
+  "iso": "DZ",
+  "name": "Algeria",
+  "contact": "0560 00 13 38"
+ },
+ {
+  "flag": "🇧🇯",
+  "iso": "BJ",
+  "name": "Benin",
+  "contact": "7344"
+ },
+ {
+  "flag": "🇧🇼",
+  "iso": "BW",
+  "name": "Botswana",
+  "contact": "75 527 590"
+ },
+ {
+  "flag": "🇧🇮",
+  "iso": "BI",
+  "name": "Burundi",
+  "contact": "69 77 63 67"
+ },
+ {
+  "flag": "🇨🇲",
+  "iso": "CM",
+  "name": "Cameroon",
+  "contact": "242 136 136"
+ },
+ {
+  "flag": "🇪🇬",
+  "iso": "EG",
+  "name": "Egypt",
+  "contact": "16328"
+ },
+ {
+  "flag": "🇸🇿",
+  "iso": "SZ",
+  "name": "Eswatini",
+  "contact": "2404 3160"
+ },
+ {
+  "flag": "🇪🇹",
+  "iso": "ET",
+  "name": "Ethiopia",
+  "contact": "8335"
+ },
+ {
+  "flag": "🇬🇭",
+  "iso": "GH",
+  "name": "Ghana",
+  "contact": "024 447 1279"
+ },
+ {
+  "flag": "🇨🇮",
+  "iso": "CI",
+  "name": "Ivory Coast",
+  "contact": "143"
+ },
+ {
+  "flag": "🇰🇪",
+  "iso": "KE",
+  "name": "Kenya",
+  "contact": "0722 178 177"
+ },
+ {
+  "flag": "🇱🇷",
+  "iso": "LR",
+  "name": "Liberia",
+  "contact": "6534308"
+ },
+ {
+  "flag": "🇲🇼",
+  "iso": "MW",
+  "name": "Malawi",
+  "contact": "0999 399 765 (Airtel)\n885 400 502 (TNM)"
+ },
+ {
+  "flag": "🇲🇱",
+  "iso": "ML",
+  "name": "Mali",
+  "contact": "8000 1115"
+ },
+ {
+  "flag": "🇾🇹",
+  "iso": "YT",
+  "name": "Mayotte",
+  "contact": "3114"
+ },
+ {
+  "flag": "🇲🇦",
+  "iso": "MA",
+  "name": "Morocco",
+  "contact": "0522 25 25 25"
+ },
+ {
+  "flag": "🇲🇺",
+  "iso": "MU",
+  "name": "Mauritius",
+  "contact": "800 93 93"
+ },
+ {
+  "flag": "🇳🇦",
+  "iso": "NA",
+  "name": "Namibia",
+  "contact": "116"
+ },
+ {
+  "flag": "🇳🇬",
+  "iso": "NG",
+  "name": "Nigeria",
+  "contact": "0800 078 7746"
+ },
+ {
+  "flag": "🇷🇪",
+  "iso": "RE",
+  "name": "Réunion",
+  "contact": "3114"
+ },
+ {
+  "flag": "🇷🇼",
+  "iso": "RW",
+  "name": "Rwanda",
+  "contact": "8015"
+ },
+ {
+  "flag": "🇸🇹",
+  "iso": "ST",
+  "name": "São Tomé and Príncipe",
+  "contact": "222 2222"
+ },
+ {
+  "flag": "🇸🇳",
+  "iso": "SN",
+  "name": "Senegal",
+  "contact": "33 889 38 00"
+ },
+ {
+  "flag": "🇸🇨",
+  "iso": "SC",
+  "name": "Seychelles",
+  "contact": "432 3535"
+ },
+ {
+  "flag": "🇸🇱",
+  "iso": "SL",
+  "name": "Sierra Leone",
+  "contact": "078 522 787"
+ },
+ {
+  "flag": "🇿🇦",
+  "iso": "ZA",
+  "name": "South Africa",
+  "contact": "0800 567 567"
+ },
+ {
+  "flag": "🇸🇸",
+  "iso": "SS",
+  "name": "South Sudan",
+  "contact": "778"
+ },
+ {
+  "flag": "🇸🇩",
+  "iso": "SD",
+  "name": "Sudan",
+  "contact": "011 555 253"
+ },
+ {
+  "flag": "🇹🇿",
+  "iso": "TZ",
+  "name": "Tanzania",
+  "contact": "199"
+ },
+ {
+  "flag": "🇹🇬",
+  "iso": "TG",
+  "name": "Togo",
+  "contact": "2221 1234"
+ },
+ {
+  "flag": "🇹🇳",
+  "iso": "TN",
+  "name": "Tunisia",
+  "contact": "8010 3666"
+ },
+ {
+  "flag": "🇺🇬",
+  "iso": "UG",
+  "name": "Uganda",
+  "contact": "0800 21 21 21"
+ },
+ {
+  "flag": "🇿🇲",
+  "iso": "ZM",
+  "name": "Zambia",
+  "contact": "096 026 4040"
+ },
+ {
+  "flag": "🇿🇼",
+  "iso": "ZW",
+  "name": "Zimbabwe",
+  "contact": "029 226 5000"
+ },
+ {
+  "flag": "🇦🇮",
+  "iso": "AI",
+  "name": "Anguilla",
+  "contact": "(264) 772-7233"
+ },
+ {
+  "flag": "🇦🇬",
+  "iso": "AG",
+  "name": "Antigua and Barbuda",
+  "contact": "(268) 463-5555"
+ },
+ {
+  "flag": "🇦🇼",
+  "iso": "AW",
+  "name": "Aruba",
+  "contact": "131"
+ },
+ {
+  "flag": "🇧🇸",
+  "iso": "BS",
+  "name": "Bahamas",
+  "contact": "(242) 328-0922"
+ },
+ {
+  "flag": "🇧🇧",
+  "iso": "BB",
+  "name": "Barbados",
+  "contact": "(246) 536-4500"
+ },
+ {
+  "flag": "🇧🇲",
+  "iso": "BM",
+  "name": "Bermuda",
+  "contact": "(441) 239-1111"
+ },
+ {
+  "flag": "🇰🇾",
+  "iso": "KY",
+  "name": "Cayman Islands",
+  "contact": "1-800-534-6463"
+ },
+ {
+  "flag": "🇨🇺",
+  "iso": "CU",
+  "name": "Cuba",
+  "contact": "103"
+ },
+ {
+  "flag": "🇨🇼",
+  "iso": "CW",
+  "name": "Curaçao",
+  "contact": "918"
+ },
+ {
+  "flag": "🇩🇲",
+  "iso": "DM",
+  "name": "Dominica",
+  "contact": "767-317-3030"
+ },
+ {
+  "flag": "🇩🇴",
+  "iso": "DO",
+  "name": "Dominican Republic",
+  "contact": "809-200-1400"
+ },
+ {
+  "flag": "🇬🇩",
+  "iso": "GD",
+  "name": "Grenada",
+  "contact": "(473) 440-6849"
+ },
+ {
+  "flag": "🇬🇵",
+  "iso": "GP",
+  "name": "Guadeloupe",
+  "contact": "3114"
+ },
+ {
+  "flag": "🇭🇹",
+  "iso": "HT",
+  "name": "Haiti",
+  "contact": "116"
+ },
+ {
+  "flag": "🇯🇲",
+  "iso": "JM",
+  "name": "Jamaica",
+  "contact": "(888) 639-5433"
+ },
+ {
+  "flag": "🇲🇶",
+  "iso": "MQ",
+  "name": "Martinique",
+  "contact": "3114"
+ },
+ {
+  "flag": "🇵🇷",
+  "iso": "PR",
+  "name": "Puerto Rico",
+  "contact": "988"
+ },
+ {
+  "flag": "🇧🇱",
+  "iso": "BL",
+  "name": "Saint Barthélemy",
+  "contact": "3114"
+ },
+ {
+  "flag": "🇰🇳",
+  "iso": "KN",
+  "name": "Saint Kitts and Nevis",
+  "contact": "(869) 465-5000"
+ },
+ {
+  "flag": "🇱🇨",
+  "iso": "LC",
+  "name": "Saint Lucia",
+  "contact": "203"
+ },
+ {
+  "flag": "🇲🇫",
+  "iso": "MF",
+  "name": "Saint Martin",
+  "contact": "3114"
+ },
+ {
+  "flag": "🇻🇨",
+  "iso": "VC",
+  "name": "Saint Vincent and the Grenadines",
+  "contact": "(784) 456-1044"
+ },
+ {
+  "flag": "🇸🇽",
+  "iso": "SX",
+  "name": "Sint Maarten",
+  "contact": "721 585-5556"
+ },
+ {
+  "flag": "🇹🇹",
+  "iso": "TT",
+  "name": "Trinidad and Tobago",
+  "contact": "800-5588"
+ },
+ {
+  "flag": "🇻🇮",
+  "iso": "VI",
+  "name": "United States Virgin Islands",
+  "contact": "988"
+ },
+ {
+  "flag": "🇨🇷",
+  "iso": "CR",
+  "name": "Costa Rica",
+  "contact": "800 273 7869"
+ },
+ {
+  "flag": "🇸🇻",
+  "iso": "SV",
+  "name": "El Salvador",
+  "contact": "126"
+ },
+ {
+  "flag": "🇬🇹",
+  "iso": "GT",
+  "name": "Guatemala",
+  "contact": "1503"
+ },
+ {
+  "flag": "🇭🇳",
+  "iso": "HN",
+  "name": "Honduras",
+  "contact": "150"
+ },
+ {
+  "flag": "🇳🇮",
+  "iso": "NI",
+  "name": "Nicaragua",
+  "contact": "2222 4830"
+ },
+ {
+  "flag": "🇵🇦",
+  "iso": "PA",
+  "name": "Panama",
+  "contact": "147"
+ },
+ {
+  "flag": "🇨🇦",
+  "iso": "CA",
+  "name": "Canada",
+  "contact": "988"
+ },
+ {
+  "flag": "🇬🇱",
+  "iso": "GL",
+  "name": "Greenland",
+  "contact": "801180"
+ },
+ {
+  "flag": "🇲🇽",
+  "iso": "MX",
+  "name": "Mexico",
+  "contact": "55-5259-8121"
+ },
+ {
+  "flag": "🇨🇦",
+  "iso": "",
+  "name": "Quebec",
+  "contact": "1-866-277-3553"
+ },
+ {
+  "flag": "🇵🇲",
+  "iso": "PM",
+  "name": "Saint Pierre and Miquelon",
+  "contact": "3114"
+ },
+ {
+  "flag": "🇺🇸",
+  "iso": "US",
+  "name": "United States",
+  "contact": "988\nVeterans & Military: Press 1 · Text 838255\nSpanish (Español): Press 2 · Text AYUDA\nLGBTQ+ Youth (under 25): Press 3 · Text YOUTH"
+ },
+ {
+  "flag": "🇦🇷",
+  "iso": "AR",
+  "name": "Argentina",
+  "contact": "0800 999 0091"
+ },
+ {
+  "flag": "🇧🇴",
+  "iso": "BO",
+  "name": "Bolivia",
+  "contact": "800 11 3040"
+ },
+ {
+  "flag": "🇧🇷",
+  "iso": "BR",
+  "name": "Brazil",
+  "contact": "188"
+ },
+ {
+  "flag": "🇨🇱",
+  "iso": "CL",
+  "name": "Chile",
+  "contact": "*4141"
+ },
+ {
+  "flag": "🇨🇴",
+  "iso": "CO",
+  "name": "Colombia",
+  "contact": "106"
+ },
+ {
+  "flag": "🇪🇨",
+  "iso": "EC",
+  "name": "Ecuador",
+  "contact": "171 (Press 6)"
+ },
+ {
+  "flag": "🇫🇰",
+  "iso": "FK",
+  "name": "Falkland Islands",
+  "contact": "51515"
+ },
+ {
+  "flag": "🇬🇫",
+  "iso": "GF",
+  "name": "French Guiana",
+  "contact": "3114"
+ },
+ {
+  "flag": "🇬🇾",
+  "iso": "GY",
+  "name": "Guyana",
+  "contact": "915"
+ },
+ {
+  "flag": "🇵🇾",
+  "iso": "PY",
+  "name": "Paraguay",
+  "contact": "155"
+ },
+ {
+  "flag": "🇵🇪",
+  "iso": "PE",
+  "name": "Peru",
+  "contact": "113 (Press 5)"
+ },
+ {
+  "flag": "🇸🇷",
+  "iso": "SR",
+  "name": "Suriname",
+  "contact": "123"
+ },
+ {
+  "flag": "🇺🇾",
+  "iso": "UY",
+  "name": "Uruguay",
+  "contact": "0800 0767"
+ },
+ {
+  "flag": "🇻🇪",
+  "iso": "VE",
+  "name": "Venezuela",
+  "contact": "0424-290-7338"
+ },
+ {
+  "flag": "🇧🇭",
+  "iso": "BH",
+  "name": "Bahrain",
+  "contact": "3844 7588 (English)\n6671 0901 (Arabic)"
+ },
+ {
+  "flag": "🇧🇩",
+  "iso": "BD",
+  "name": "Bangladesh",
+  "contact": "09638 881 888"
+ },
+ {
+  "flag": "🇧🇹",
+  "iso": "BT",
+  "name": "Bhutan",
+  "contact": "1010"
+ },
+ {
+  "flag": "🇧🇳",
+  "iso": "BN",
+  "name": "Brunei",
+  "contact": "145"
+ },
+ {
+  "flag": "🇰🇭",
+  "iso": "KH",
+  "name": "Cambodia",
+  "contact": "017 222 372"
+ },
+ {
+  "flag": "🇨🇳",
+  "iso": "CN",
+  "name": "China",
+  "contact": "12355"
+ },
+ {
+  "flag": "🇬🇪",
+  "iso": "GE",
+  "name": "Georgia",
+  "contact": "116 123"
+ },
+ {
+  "flag": "🇭🇰",
+  "iso": "HK",
+  "name": "Hong Kong",
+  "contact": "2389 2222"
+ },
+ {
+  "flag": "🇮🇳",
+  "iso": "IN",
+  "name": "India",
+  "contact": "14416"
+ },
+ {
+  "flag": "🇮🇩",
+  "iso": "ID",
+  "name": "Indonesia",
+  "contact": "119 (Press 8)"
+ },
+ {
+  "flag": "🇮🇷",
+  "iso": "IR",
+  "name": "Iran",
+  "contact": "1480"
+ },
+ {
+  "flag": "🇮🇶",
+  "iso": "IQ",
+  "name": "Iraq",
+  "contact": "0750 309 6649\n053 339 0840"
+ },
+ {
+  "flag": "🇮🇱",
+  "iso": "IL",
+  "name": "Israel",
+  "contact": "1201"
+ },
+ {
+  "flag": "🇯🇵",
+  "iso": "JP",
+  "name": "Japan",
+  "contact": "0120 061 338"
+ },
+ {
+  "flag": "🇯🇴",
+  "iso": "JO",
+  "name": "Jordan",
+  "contact": "079 544 0416"
+ },
+ {
+  "flag": "🇰🇿",
+  "iso": "KZ",
+  "name": "Kazakhstan",
+  "contact": "150"
+ },
+ {
+  "flag": "🇰🇼",
+  "iso": "KW",
+  "name": "Kuwait",
+  "contact": "147"
+ },
+ {
+  "flag": "🇰🇬",
+  "iso": "KG",
+  "name": "Kyrgyzstan",
+  "contact": "111"
+ },
+ {
+  "flag": "🇱🇦",
+  "iso": "LA",
+  "name": "Laos",
+  "contact": "1362"
+ },
+ {
+  "flag": "🇱🇧",
+  "iso": "LB",
+  "name": "Lebanon",
+  "contact": "1564"
+ },
+ {
+  "flag": "🇲🇴",
+  "iso": "MO",
+  "name": "Macau",
+  "contact": "2852 5222"
+ },
+ {
+  "flag": "🇲🇾",
+  "iso": "MY",
+  "name": "Malaysia",
+  "contact": "15555"
+ },
+ {
+  "flag": "🇲🇻",
+  "iso": "MV",
+  "name": "Maldives",
+  "contact": "1677"
+ },
+ {
+  "flag": "🇲🇳",
+  "iso": "MN",
+  "name": "Mongolia",
+  "contact": "1800-2000"
+ },
+ {
+  "flag": "🇲🇲",
+  "iso": "MM",
+  "name": "Myanmar",
+  "contact": "09 765 400 200"
+ },
+ {
+  "flag": "🇳🇵",
+  "iso": "NP",
+  "name": "Nepal",
+  "contact": "1166"
+ },
+ {
+  "flag": "🇴🇲",
+  "iso": "OM",
+  "name": "Oman",
+  "contact": "800-77788"
+ },
+ {
+  "flag": "🇵🇰",
+  "iso": "PK",
+  "name": "Pakistan",
+  "contact": "0304 111 1741"
+ },
+ {
+  "flag": "🇵🇸",
+  "iso": "PS",
+  "name": "Palestine",
+  "contact": "164"
+ },
+ {
+  "flag": "🇵🇭",
+  "iso": "PH",
+  "name": "Philippines",
+  "contact": "1553"
+ },
+ {
+  "flag": "🇶🇦",
+  "iso": "QA",
+  "name": "Qatar",
+  "contact": "16000 (Press 4)"
+ },
+ {
+  "flag": "🇸🇦",
+  "iso": "SA",
+  "name": "Saudi Arabia",
+  "contact": "9200 33360"
+ },
+ {
+  "flag": "🇸🇬",
+  "iso": "SG",
+  "name": "Singapore",
+  "contact": "1767"
+ },
+ {
+  "flag": "🇰🇷",
+  "iso": "KR",
+  "name": "South Korea",
+  "contact": "109"
+ },
+ {
+  "flag": "🇱🇰",
+  "iso": "LK",
+  "name": "Sri Lanka",
+  "contact": "1926"
+ },
+ {
+  "flag": "🇸🇾",
+  "iso": "SY",
+  "name": "Syria",
+  "contact": "0944 868 444"
+ },
+ {
+  "flag": "🇹🇼",
+  "iso": "TW",
+  "name": "Taiwan",
+  "contact": "1925"
+ },
+ {
+  "flag": "🇹🇯",
+  "iso": "TJ",
+  "name": "Tajikistan",
+  "contact": "935 50 50 50"
+ },
+ {
+  "flag": "🇹🇭",
+  "iso": "TH",
+  "name": "Thailand",
+  "contact": "1323"
+ },
+ {
+  "flag": "🇹🇱",
+  "iso": "TL",
+  "name": "Timor-Leste",
+  "contact": "7725 4597"
+ },
+ {
+  "flag": "🇹🇷",
+  "iso": "TR",
+  "name": "Turkey",
+  "contact": "183"
+ },
+ {
+  "flag": "🇹🇲",
+  "iso": "TM",
+  "name": "Turkmenistan",
+  "contact": "8 (12) 229 389"
+ },
+ {
+  "flag": "🇦🇪",
+  "iso": "AE",
+  "name": "United Arab Emirates",
+  "contact": "800 4673"
+ },
+ {
+  "flag": "🇺🇿",
+  "iso": "UZ",
+  "name": "Uzbekistan",
+  "contact": "71 276 49 66"
+ },
+ {
+  "flag": "🇻🇳",
+  "iso": "VN",
+  "name": "Vietnam",
+  "contact": "1900 6233"
+ },
+ {
+  "flag": "🇾🇪",
+  "iso": "YE",
+  "name": "Yemen",
+  "contact": "8000202"
+ },
+ {
+  "flag": "🇦🇽",
+  "iso": "AX",
+  "name": "Åland Islands",
+  "contact": "116 123"
+ },
+ {
+  "flag": "🇦🇱",
+  "iso": "AL",
+  "name": "Albania",
+  "contact": "0800 12345"
+ },
+ {
+  "flag": "🇦🇩",
+  "iso": "AD",
+  "name": "Andorra",
+  "contact": "177"
+ },
+ {
+  "flag": "🇦🇲",
+  "iso": "AM",
+  "name": "Armenia",
+  "contact": "0800 00 900"
+ },
+ {
+  "flag": "🇦🇹",
+  "iso": "AT",
+  "name": "Austria",
+  "contact": "142"
+ },
+ {
+  "flag": "🇧🇾",
+  "iso": "BY",
+  "name": "Belarus",
+  "contact": "8 (017) 311-00-99"
+ },
+ {
+  "flag": "🇧🇪",
+  "iso": "BE",
+  "name": "Belgium",
+  "contact": "107"
+ },
+ {
+  "flag": "🇧🇦",
+  "iso": "BA",
+  "name": "Bosnia and Herzegovina",
+  "contact": "080 05 03 05"
+ },
+ {
+  "flag": "🇧🇬",
+  "iso": "BG",
+  "name": "Bulgaria",
+  "contact": "0 8001 1466"
+ },
+ {
+  "flag": "🇭🇷",
+  "iso": "HR",
+  "name": "Croatia",
+  "contact": "0800 655 222"
+ },
+ {
+  "flag": "🇨🇾",
+  "iso": "CY",
+  "name": "Cyprus",
+  "contact": "8000 7773"
+ },
+ {
+  "flag": "🇨🇿",
+  "iso": "CZ",
+  "name": "Czech Republic",
+  "contact": "116 123"
+ },
+ {
+  "flag": "🇩🇰",
+  "iso": "DK",
+  "name": "Denmark",
+  "contact": "70 201 201"
+ },
+ {
+  "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+  "iso": "",
+  "name": "England",
+  "contact": "116 123"
+ },
+ {
+  "flag": "🇪🇪",
+  "iso": "EE",
+  "name": "Estonia",
+  "contact": "116 123"
+ },
+ {
+  "flag": "🇫🇴",
+  "iso": "FO",
+  "name": "Faroe Islands",
+  "contact": "00 45 70 201 201"
+ },
+ {
+  "flag": "🇫🇮",
+  "iso": "FI",
+  "name": "Finland",
+  "contact": "09 2525 0111"
+ },
+ {
+  "flag": "🇫🇷",
+  "iso": "FR",
+  "name": "France",
+  "contact": "3114"
+ },
+ {
+  "flag": "🇩🇪",
+  "iso": "DE",
+  "name": "Germany",
+  "contact": "116 123\n0800 111 0111\n0800 111 0222"
+ },
+ {
+  "flag": "🇬🇮",
+  "iso": "GI",
+  "name": "Gibraltar",
+  "contact": "116 123"
+ },
+ {
+  "flag": "🇬🇷",
+  "iso": "GR",
+  "name": "Greece",
+  "contact": "1018"
+ },
+ {
+  "flag": "🇬🇬",
+  "iso": "GG",
+  "name": "Guernsey",
+  "contact": "116 123"
+ },
+ {
+  "flag": "🇭🇺",
+  "iso": "HU",
+  "name": "Hungary",
+  "contact": "116123"
+ },
+ {
+  "flag": "🇮🇸",
+  "iso": "IS",
+  "name": "Iceland",
+  "contact": "1717"
+ },
+ {
+  "flag": "🇮🇪",
+  "iso": "IE",
+  "name": "Ireland",
+  "contact": "116 123"
+ },
+ {
+  "flag": "🇮🇲",
+  "iso": "IM",
+  "name": "Isle of Man",
+  "contact": "0808 802 1221"
+ },
+ {
+  "flag": "🇮🇹",
+  "iso": "IT",
+  "name": "Italy",
+  "contact": "02 99777"
+ },
+ {
+  "flag": "🇯🇪",
+  "iso": "JE",
+  "name": "Jersey",
+  "contact": "116 123"
+ },
+ {
+  "flag": "🇽🇰",
+  "iso": "XK",
+  "name": "Kosovo",
+  "contact": "0800 12345"
+ },
+ {
+  "flag": "🇱🇻",
+  "iso": "LV",
+  "name": "Latvia",
+  "contact": "116123"
+ },
+ {
+  "flag": "🇱🇮",
+  "iso": "LI",
+  "name": "Liechtenstein",
+  "contact": "147"
+ },
+ {
+  "flag": "🇱🇹",
+  "iso": "LT",
+  "name": "Lithuania",
+  "contact": "116 123"
+ },
+ {
+  "flag": "🇱🇺",
+  "iso": "LU",
+  "name": "Luxembourg",
+  "contact": "45-45-45"
+ },
+ {
+  "flag": "🇲🇹",
+  "iso": "MT",
+  "name": "Malta",
+  "contact": "179"
+ },
+ {
+  "flag": "🇲🇩",
+  "iso": "MD",
+  "name": "Moldova",
+  "contact": "022 593 593"
+ },
+ {
+  "flag": "🇲🇨",
+  "iso": "MC",
+  "name": "Monaco",
+  "contact": "0800 91 90 10"
+ },
+ {
+  "flag": "🇲🇪",
+  "iso": "ME",
+  "name": "Montenegro",
+  "contact": "116 111"
+ },
+ {
+  "flag": "🇳🇱",
+  "iso": "NL",
+  "name": "Netherlands",
+  "contact": "113"
+ },
+ {
+  "flag": "🇲🇰",
+  "iso": "MK",
+  "name": "North Macedonia",
+  "contact": "070 390 632"
+ },
+ {
+  "flag": "🇬🇧",
+  "iso": "",
+  "name": "Northern Ireland",
+  "contact": "0808 808 8000"
+ },
+ {
+  "flag": "🇳🇴",
+  "iso": "NO",
+  "name": "Norway",
+  "contact": "116 123"
+ },
+ {
+  "flag": "🇵🇱",
+  "iso": "PL",
+  "name": "Poland",
+  "contact": "116 123"
+ },
+ {
+  "flag": "🇵🇹",
+  "iso": "PT",
+  "name": "Portugal",
+  "contact": "1411"
+ },
+ {
+  "flag": "🇷🇴",
+  "iso": "RO",
+  "name": "Romania",
+  "contact": "0374 456 420"
+ },
+ {
+  "flag": "🇷🇺",
+  "iso": "RU",
+  "name": "Russia",
+  "contact": "8 (495) 989-50-50"
+ },
+ {
+  "flag": "🇸🇲",
+  "iso": "SM",
+  "name": "San Marino",
+  "contact": "800 995 988"
+ },
+ {
+  "flag": "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
+  "iso": "",
+  "name": "Scotland",
+  "contact": "0800 83 85 87"
+ },
+ {
+  "flag": "🇷🇸",
+  "iso": "RS",
+  "name": "Serbia",
+  "contact": "0800/309-309"
+ },
+ {
+  "flag": "🇸🇰",
+  "iso": "SK",
+  "name": "Slovakia",
+  "contact": "0800 800 566"
+ },
+ {
+  "flag": "🇸🇮",
+  "iso": "SI",
+  "name": "Slovenia",
+  "contact": "116 123"
+ },
+ {
+  "flag": "🇪🇸",
+  "iso": "ES",
+  "name": "Spain",
+  "contact": "024"
+ },
+ {
+  "flag": "🇸🇯",
+  "iso": "SJ",
+  "name": "Svalbard",
+  "contact": "116 123"
+ },
+ {
+  "flag": "🇸🇪",
+  "iso": "SE",
+  "name": "Sweden",
+  "contact": "90101"
+ },
+ {
+  "flag": "🇨🇭",
+  "iso": "CH",
+  "name": "Switzerland",
+  "contact": "143"
+ },
+ {
+  "flag": "🇺🇦",
+  "iso": "UA",
+  "name": "Ukraine",
+  "contact": "0800100102"
+ },
+ {
+  "flag": "🇬🇧",
+  "iso": "GB",
+  "name": "United Kingdom",
+  "contact": "116 123\n0800 58 58 58 (5pm - midnight)"
+ },
+ {
+  "flag": "🇻🇦",
+  "iso": "VA",
+  "name": "Vatican City",
+  "contact": "06 7720 8977"
+ },
+ {
+  "flag": "🏴󠁧󠁢󠁷󠁬󠁳󠁿",
+  "iso": "",
+  "name": "Wales",
+  "contact": "0800 132 737"
+ },
+ {
+  "flag": "🇦🇸",
+  "iso": "AS",
+  "name": "American Samoa",
+  "contact": "988"
+ },
+ {
+  "flag": "🇦🇺",
+  "iso": "AU",
+  "name": "Australia",
+  "contact": "13 11 14"
+ },
+ {
+  "flag": "🇫🇯",
+  "iso": "FJ",
+  "name": "Fiji",
+  "contact": "1543"
+ },
+ {
+  "flag": "🇵🇫",
+  "iso": "PF",
+  "name": "French Polynesia",
+  "contact": "444 767\n89 20 25 23 (Vodafone)\n87 20 25 23 (Vini)"
+ },
+ {
+  "flag": "🇬🇺",
+  "iso": "GU",
+  "name": "Guam",
+  "contact": "988"
+ },
+ {
+  "flag": "🇰🇮",
+  "iso": "KI",
+  "name": "Kiribati",
+  "contact": "189"
+ },
+ {
+  "flag": "🇲🇭",
+  "iso": "MH",
+  "name": "Marshall Islands",
+  "contact": "988"
+ },
+ {
+  "flag": "🇳🇷",
+  "iso": "NR",
+  "name": "Nauru",
+  "contact": "249"
+ },
+ {
+  "flag": "🇳🇨",
+  "iso": "NC",
+  "name": "New Caledonia",
+  "contact": "05 30 30"
+ },
+ {
+  "flag": "🇳🇿",
+  "iso": "NZ",
+  "name": "New Zealand",
+  "contact": "1737"
+ },
+ {
+  "flag": "🇳🇫",
+  "iso": "NF",
+  "name": "Norfolk Island",
+  "contact": "13 11 14"
+ },
+ {
+  "flag": "🇲🇵",
+  "iso": "MP",
+  "name": "Northern Mariana Islands",
+  "contact": "988"
+ },
+ {
+  "flag": "🇵🇼",
+  "iso": "PW",
+  "name": "Palau",
+  "contact": "988"
+ },
+ {
+  "flag": "🇵🇬",
+  "iso": "PG",
+  "name": "Papua New Guinea",
+  "contact": "7147 1518"
+ },
+ {
+  "flag": "🇼🇸",
+  "iso": "WS",
+  "name": "Samoa",
+  "contact": "800 7874"
+ },
+ {
+  "flag": "🇸🇧",
+  "iso": "SB",
+  "name": "Solomon Islands",
+  "contact": "699"
+ },
+ {
+  "flag": "🇹🇴",
+  "iso": "TO",
+  "name": "Tonga",
+  "contact": "22091"
+ },
+ {
+  "flag": "🇻🇺",
+  "iso": "VU",
+  "name": "Vanuatu",
+  "contact": "7716156 (Vodafone)\n7716155 (Digicel)"
+ }
+]

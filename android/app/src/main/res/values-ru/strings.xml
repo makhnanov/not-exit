@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="title">Если сейчас тяжело — позвони. Тебя выслушают.</string>
+    <string name="subtitle">Телефоны доверия и линии помощи при суицидальных мыслях</string>
+    <string name="your_country">Твоя страна</string>
+    <string name="footer">При непосредственной опасности звони в экстренные службы (112 / 911). Другие линии помощи: findahelpline.com</string>
+    <string name="ok">OK</string>
+</resources>
