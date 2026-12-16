@@ -148,7 +148,7 @@
     capEl.textContent = `This many people, from January 1 to ${today}, 2023, are no longer with us.`;
     introStart = performance.now();
   }
-  const DRAIN_MS = 700, FADE_MS = 600, SLIDE_MS = 800;
+  const DRAIN_MS = 700, FADE_MS = 1600, SLIDE_MS = 1500;
   const TRANS_MS = DRAIN_MS + FADE_MS + SLIDE_MS;
   const FONT = '-apple-system, "Helvetica Neue", Roboto, Arial, sans-serif';
   const fmt = new Intl.NumberFormat('ru-RU');
@@ -233,7 +233,7 @@
         if (e >= DRAIN_MS && e < DRAIN_MS + FADE_MS) a = 1 - ease((e - DRAIN_MS) / FADE_MS);
         else if (e >= DRAIN_MS + FADE_MS && e < TRANS_MS) {
           const k = ease((e - DRAIN_MS - FADE_MS) / SLIDE_MS);
-          a = k; dx = digitW * 0.7 * (1 - k);
+          a = k; dx = digitW * 1.0 * (1 - k);
         }
       }
       ctx.globalAlpha = a * master;

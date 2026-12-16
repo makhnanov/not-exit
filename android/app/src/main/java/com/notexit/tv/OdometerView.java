@@ -29,8 +29,8 @@ import java.util.Locale;
 public class OdometerView extends View {
 
     private static final long DRAIN_MS = 700;  // дуга скатывается вниз
-    private static final long FADE_MS = 600;   // старые цифры гаснут
-    private static final long SLIDE_MS = 800;  // новые выезжают справа
+    private static final long FADE_MS = 1600;  // старые цифры гаснут
+    private static final long SLIDE_MS = 1500; // новые выезжают справа
     private static final long TRANS_MS = DRAIN_MS + FADE_MS + SLIDE_MS;
 
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -243,7 +243,7 @@ public class OdometerView extends View {
                 } else if (e >= DRAIN_MS + FADE_MS && e < TRANS_MS) {
                     float k = ease((e - DRAIN_MS - FADE_MS) / (float) SLIDE_MS);
                     alpha = k;
-                    dx = digitW * 0.7f * (1f - k);
+                    dx = digitW * 1.0f * (1f - k);
                 }
             }
             paint.setAlpha(Math.round(255 * alpha * master));
